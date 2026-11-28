@@ -2,7 +2,7 @@
 
 # Installs uv, Python and the Python dependencies on Raspberry, copies the app over and (re)starts it as a systemd service.
 # Usage: scripts/deploy.sh [--fresh]
-#   --fresh  Recreate the virtual env from scratch (e.g. after a Python upgrade or if it is broken)
+#   --fresh  Recreate the virtual env from scratch (if it is broken). A Python version change recreates it automatically.
 
 set -euxo pipefail
 
@@ -38,11 +38,25 @@ $SSH $HOSTNAME FRESH=$FRESH SERVICE_NAME=$SERVICE_NAME APP_DIRECTORY=$APP_DIRECT
 
   # Dependencies. uv sync installs the Python version in .python-version, creates the venv if needed and makes it
   # match uv.lock exactly, removing dropped packages. --frozen installs from uv.lock as is, without re-resolving.
-  test -x $UV || curl -LsSf https://astral.sh/uv/install.sh | sh
+  # uv is updated so that it knows about the latest Python releases.
+  if [ -x $UV ]; then
+    $UV self update
+  else
+    curl -LsSf https://astral.sh/uv/install.sh | sh
+  fi
+  cd $APP_DIRECTORY
+  # Recreate the venv when its Python doesn't match .python-version (e.g. 3.15 matches 3.15.2), or when it can't be run.
+  WANTED_PYTHON=$(cat .python-version)
+  if [ -e $VENV_DIRECTORY ]; then
+    VENV_PYTHON=$($VENV_DIRECTORY/bin/python -c 'import platform; print(platform.python_version())' 2>/dev/null || echo unknown)
+    case "$VENV_PYTHON" in
+      "$WANTED_PYTHON" | "$WANTED_PYTHON".*) ;;
+      *) echo "Venv has Python $VENV_PYTHON but .python-version is $WANTED_PYTHON, recreating it"; FRESH=true ;;
+    esac
+  fi
   if [ "$FRESH" = true ]; then
     rm -rf $VENV_DIRECTORY
   fi
-  cd $APP_DIRECTORY
   UV_PROJECT_ENVIRONMENT=$VENV_DIRECTORY $UV sync --frozen --no-dev --group raspberry --compile-bytecode
 
   # Service. Runs as root, which the BCM2835 display library (/dev/mem) and bleson Bluetooth need.

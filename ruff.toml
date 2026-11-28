@@ -1,6 +1,6 @@
 line-length = 250
 indent-width = 2
-target-version = "py314"
+target-version = "py315"
 
 [lint]
 # Most pycodestyle rules (blank lines, whitespace) are preview-only in ruff

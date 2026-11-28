@@ -49,8 +49,8 @@ def check_raqm_support(logger: logging.Logger) -> None:
 
 
 def check_python_version() -> None:
-  if sys.version_info < (3, 14):
-    raise Exception('Python 3.14 or newer required')
+  if sys.version_info < (3, 15):
+    raise Exception('Python 3.15 or newer required')
 
 
 def get_peak_memory_mb() -> float:
