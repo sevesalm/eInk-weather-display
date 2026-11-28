@@ -2,7 +2,7 @@
 name = "eink-weather-display"
 version = "0.1.0"
 description = "Weather dashboard for a Waveshare e-Ink display on a Raspberry Pi"
-requires-python = ">=3.14"
+requires-python = ">=3.15"
 dependencies = [
   "APScheduler==3.11.3",
   "ephem==4.2.1",
