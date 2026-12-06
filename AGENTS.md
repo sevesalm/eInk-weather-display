@@ -21,7 +21,7 @@ A Python app that renders a weather dashboard (FMI Open API observations/forecas
   - `test/` – `unittest` tests.
 - `clib78/` (7.8"/10.3" IT8951) and `clib/` (legacy 3.7") – C sources for the display libraries. Built on the Pi against `bcm2835` via `scripts/compile.sh`.
 - `scripts/` – `deploy.sh` (copies the app with `pyproject.toml`/`uv.lock`, installs deps with `uv sync --frozen`, installs and restarts the `eink-weather` systemd service; recreates the venv when `.python-version` changes, `--fresh` always), `compile.sh`, etc. Remote scripts read `scripts/config.env` (copy from `config.env.example`; gitignored).
-- `pyproject.toml` – dependencies: app deps, the `dev` group (ruff, ty) and the `raspberry` group (Pi-only: `RPi.GPIO`, `spidev`, `bleson`, `ruuvitag-sensor`). `uv.lock` pins everything and is used by CI, local dev and `deploy.sh`; `.python-version` sets the Python version for all three. Run `uv lock` after changing dependencies and commit `uv.lock`.
+- `pyproject.toml` – dependencies: app deps, the `dev` group (ruff, ty) and the `raspberry` group (Pi-only: `bleson`, `ruuvitag-sensor`). `uv.lock` pins everything and is used by CI, local dev and `deploy.sh`; `.python-version` sets the Python version for all three. Run `uv lock` after changing dependencies and commit `uv.lock`.
 
 ## Commands
 
@@ -44,7 +44,7 @@ To render the display locally, see [DEVELOPMENT.md](DEVELOPMENT.md#running-the-a
 - **2-space indentation**, line length 250 (see [ruff.toml](ruff.toml)). Don't reformat to 4 spaces or run a formatter over untouched code; quote style is preserved as-is.
 - Full type hints on functions; reuse aliases from `type_alias.py` (`Fonts`, `Icons`, `Datetime`, …).
 - Get loggers with `logging.getLogger(__name__)` or accept a `logger` parameter, following the surrounding code. Use `logger.exception` for unexpected errors.
-- Keep Pi-only imports (`ruuvitag_sensor`, `RPi.GPIO`, etc.) conditional/lazy so the app, tests and CI run on macOS/Linux without them.
+- Keep Pi-only imports (`ruuvitag_sensor`, `bleson`, etc.) conditional/lazy so the app, tests and CI run on macOS/Linux without them.
 - Tests use `unittest` and import app modules by bare name (`from utils import roundToString`); add new tests under `eInk-weather-display/test/`.
 
 ## Gotchas

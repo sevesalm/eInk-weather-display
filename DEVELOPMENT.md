@@ -14,7 +14,7 @@ uv sync
 . .venv/bin/activate
 ```
 
-`uv sync` installs the Python version in [.python-version](.python-version) (the same one CI and the Raspberry Pi use) and makes `.venv` match [uv.lock](uv.lock): the app dependencies plus the `dev` group (`ruff`, `ty`). The Raspberry Pi only dependencies (`RPi.GPIO`, `spidev`, `bleson`, `ruuvitag-sensor`, the `raspberry` group) are not installed on macOS.
+`uv sync` installs the Python version in [.python-version](.python-version) (the same one CI and the Raspberry Pi use) and makes `.venv` match [uv.lock](uv.lock): the app dependencies plus the `dev` group (`ruff`, `ty`). The Raspberry Pi only dependencies (`bleson`, `ruuvitag-sensor`, the `raspberry` group) are not installed on macOS.
 
 Dependencies are declared in [pyproject.toml](pyproject.toml) and pinned, including the transitive ones, in `uv.lock`, which CI, local development and `scripts/deploy.sh` all install from. After changing `pyproject.toml`, run `uv lock` (or add packages with `uv add`/`uv add --group raspberry`) and commit `uv.lock` too; CI fails if it is out of date. Upgrade a package with `uv lock --upgrade-package <name>` after raising its pin.
 
