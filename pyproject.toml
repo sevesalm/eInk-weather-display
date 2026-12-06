@@ -21,9 +21,7 @@ dev = [
 # Raspberry Pi only, installed by scripts/deploy.sh. The Linux marker keeps their macOS and Windows dependencies out of uv.lock.
 raspberry = [
   "bleson==0.1.8; sys_platform == 'linux'",
-  "RPi.GPIO==0.7.1; sys_platform == 'linux'",
   "ruuvitag-sensor==3.1.0; sys_platform == 'linux'",
-  "spidev==3.8; sys_platform == 'linux'",
 ]
 
 [tool.uv]

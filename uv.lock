@@ -147,9 +147,7 @@ dev = [
 ]
 raspberry = [
     { name = "bleson", marker = "sys_platform == 'linux'" },
-    { name = "rpi-gpio", marker = "sys_platform == 'linux'" },
     { name = "ruuvitag-sensor", marker = "sys_platform == 'linux'" },
-    { name = "spidev", marker = "sys_platform == 'linux'" },
 ]
 
 [package.metadata]
@@ -170,9 +168,7 @@ dev = [
 ]
 raspberry = [
     { name = "bleson", marker = "sys_platform == 'linux'", specifier = "==0.1.8" },
-    { name = "rpi-gpio", marker = "sys_platform == 'linux'", specifier = "==0.7.1" },
     { name = "ruuvitag-sensor", marker = "sys_platform == 'linux'", specifier = "==3.1.0" },
-    { name = "spidev", marker = "sys_platform == 'linux'", specifier = "==3.8" },
 ]
 
 [[package]]
@@ -344,12 +340,6 @@ wheels = [
 ]
 
 [[package]]
-name = "rpi-gpio"
-version = "0.7.1"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/c4/0f/10b524a12b3445af1c607c27b2f5ed122ef55756e29942900e5c950735f2/RPi.GPIO-0.7.1.tar.gz", hash = "sha256:cd61c4b03c37b62bba4a5acfea9862749c33c618e0295e7e90aa4713fb373b70", size = 29090, upload-time = "2022-02-06T15:15:06.022Z" }
-
-[[package]]
 name = "ruff"
 version = "0.17.5"
 source = { registry = "https://pypi.org/simple" }
@@ -384,12 +374,6 @@ sdist = { url = "https://files.pythonhosted.org/packages/40/8e/6955a802373f477d4
 wheels = [
     { url = "https://files.pythonhosted.org/packages/8b/f3/4ce89665d121e9d66fc994ac13309eb7dd865b4ac2ea5a68289cf6b575de/ruuvitag_sensor-3.1.0-py3-none-any.whl", hash = "sha256:ffd60f7e316244561351e308c3b9f8fa5b11a15ec2c66bef3bc5358bdbf7f35c", size = 35605, upload-time = "2025-03-01T06:09:02.668Z" },
 ]
-
-[[package]]
-name = "spidev"
-version = "3.8"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/67/87/039b6eeea781598015b538691bc174cc0bf77df9d4d2d3b8bf9245c0de8c/spidev-3.8.tar.gz", hash = "sha256:2bc02fb8c6312d519ebf1f4331067427c0921d3f77b8bcaf05189a2e8b8382c0", size = 13893, upload-time = "2025-09-15T18:56:20.672Z" }
 
 [[package]]
 name = "ty"
